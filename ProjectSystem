@@ -1,0 +1,89 @@
+# ===================================================
+# SISTEMA DE CADASTRO - CLINICA VIDA+
+# Desenvolvido como parte do Projeto Integrado ADS
+# ===================================================
+
+pacientes = []  # Lista global de pacientes (dicionarios)
+
+def cadastrar_paciente():
+    """Solicita dados e adiciona novo paciente a lista."""
+    print("\n--- CADASTRAR PACIENTE ---")
+    nome = input("Nome do paciente: ").strip()
+    if not nome:
+        print("Erro: Nome nao pode ser vazio.")
+        return
+    while True:
+        try:
+            idade = int(input("Idade: "))
+            if idade < 0 or idade > 150:
+                raise ValueError
+            break
+        except ValueError:
+            print("Erro: Informe uma idade valida (0-150).")
+    telefone = input("Telefone: ").strip()
+    pacientes.append({"nome": nome, "idade": idade, "telefone": telefone})
+    print("Paciente cadastrado com sucesso!")
+
+def ver_estatisticas():
+    """Calcula e exibe estatisticas dos pacientes."""
+    if not pacientes:
+        print("Nenhum paciente cadastrado.")
+        return
+    total = len(pacientes)
+    media = sum(p["idade"] for p in pacientes) / total
+    mais_novo = min(pacientes, key=lambda p: p["idade"])
+    mais_velho = max(pacientes, key=lambda p: p["idade"])
+    print(f"\n--- ESTATISTICAS ---")
+    print(f"Total de pacientes: {total}")
+    print(f"Idade media: {media:.1f} anos")
+    print(f"Mais novo: {mais_novo['nome']} ({mais_novo['idade']} anos)")
+    print(f"Mais velho: {mais_velho['nome']} ({mais_velho['idade']} anos)")
+
+def buscar_paciente():
+    """Busca paciente pelo nome (parcial, sem diferenciar maiusculas)."""
+    termo = input("\nDigite o nome para buscar: ").strip().lower()
+    encontrados = [p for p in pacientes if termo in p["nome"].lower()]
+    if not encontrados:
+        print("Nenhum paciente encontrado.")
+    else:
+        print(f"\n{len(encontrados)} paciente(s) encontrado(s):")
+        for pac in encontrados:
+            print(f"  Nome: {pac['nome']} | Idade: {pac['idade']} | Tel: {pac['telefone']}")
+
+def listar_pacientes():
+    """Exibe todos os pacientes em formato de tabela."""
+    if not pacientes:
+        print("Nenhum paciente cadastrado.")
+        return
+    print(f"\n{'#':<4} {'Nome':<25} {'Idade':<8} {'Telefone'}")
+    print("-" * 50)
+    for i, pac in enumerate(pacientes, 1):
+        print(f"{i:<4} {pac['nome']:<25} {pac['idade']:<8} {pac['telefone']}")
+
+def menu():
+    """Exibe o menu principal e controla o loop principal."""
+    while True:
+        print("\n=== SISTEMA CLINICA VIDA+ ===")
+        print("1. Cadastrar paciente")
+        print("2. Ver estatisticas")
+        print("3. Buscar paciente")
+        print("4. Listar todos os pacientes")
+        print("5. Sair")
+        opcao = input("\nEscolha uma opcao: ").strip()
+        if opcao == "1":
+            cadastrar_paciente()
+        elif opcao == "2":
+            ver_estatisticas()
+        elif opcao == "3":
+            buscar_paciente()
+        elif opcao == "4":
+            listar_pacientes()
+        elif opcao == "5":
+            print("Sistema encerrado. Ate logo!")
+            break
+        else:
+            print("Opcao invalida. Tente novamente.")
+
+# Ponto de entrada do programa
+if __name__ == "__main__":
+    menu()
